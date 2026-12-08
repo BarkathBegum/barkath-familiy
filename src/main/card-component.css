@@ -1,0 +1,153 @@
+/* === Reusable Neon Card component === */
+.parent {
+  height: 360px;
+  width: 300px;
+  padding: 20px;
+  perspective: 1000px;
+  position: relative;
+  filter: hue-rotate(calc(var(--card-hue, 0) * 1deg));
+}
+
+.card {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding-top: 80px;
+  transform-style: preserve-3d;
+  background-image: var(
+    --card-image,
+    url("")
+  );
+  background-position: center center;
+  width: 100%;
+  transition: transform 0.5s ease-in-out, background-position 0.5s ease-in-out;
+  border-radius: 10px;
+}
+
+.card:hover {
+  background-position: 80% 20%;
+  transform: rotate3d(0.5, 1, 0, 30deg);
+}
+
+.content-box {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  width: 80%;
+  background-color: rgba(0, 0, 0, 0.811);
+  border-radius: 0 0 10px 10px;
+  box-shadow: rgba(0, 115, 255, 0.925) 0 20px 50px -25px;
+  transition: box-shadow 0.5s ease-in-out;
+  padding: 50px 25px 25px;
+  transform-style: preserve-3d;
+}
+
+.card-title {
+  color: white;
+  font-size: 20px;
+  font-weight: 900;
+  transition: transform 0.5s ease-in-out;
+  transform: translate3d(0, 0, 20px);
+}
+
+.card-title:hover,
+.card-content:hover,
+.see-more:hover {
+  transform: translate3d(0, 0, 50px);
+}
+
+.card-content {
+  flex: 0 1 auto;
+  min-height: 0;
+  padding-top: 15px;
+  font-size: 12px;
+  color: rgb(185, 185, 185);
+  transition: transform 0.5s ease-in-out;
+  transform: translate3d(0, 0, 20px);
+}
+
+.see-more {
+  appearance: none;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  display: block;
+  flex-shrink: 0;
+  font-weight: 900;
+  font-family: inherit;
+  font-size: 11px;
+  text-transform: uppercase;
+  color: rgb(0, 136, 255);
+  margin-top: 0;
+  padding: 15px 0 0;
+  text-align: left;
+  transition: transform 0.5s ease-in-out;
+  transform: translate3d(0, 0, 20px);
+}
+
+.see-more:focus-visible {
+  outline: 2px solid rgb(0, 200, 255);
+  outline-offset: 3px;
+}
+
+.date-box {
+  position: absolute;
+  top: 55px;
+  left: 25px;
+  height: 60px;
+  width: 60px;
+  background-color: black;
+  border-radius: 10px;
+  padding: 12px;
+  box-shadow: rgb(0, 102, 255) 0 20px 60px 0,
+    rgb(0, 200, 255) 0 18px 36px -18px;
+  transform: translate3d(0, 0, 50px);
+}
+
+.date-box.has-image {
+  overflow: hidden;
+  padding: 0;
+}
+
+.date-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.date-box span {
+  display: block;
+  text-align: center;
+}
+
+.month {
+  color: white;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.date {
+  font-size: 19px;
+  font-weight: 900;
+  color: rgb(0, 136, 255);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .card-title,
+  .card-content,
+  .see-more {
+    transition: none;
+  }
+
+  .card:hover,
+  .card-title:hover,
+  .card-content:hover,
+  .see-more:hover {
+    transform: none;
+  }
+}
